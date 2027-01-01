@@ -1,0 +1,6 @@
+-- Power BI measures for table 'sales' (not yet tested in Power BI)
+Total Sales = SUM(sales[sales])
+Sales Value AED = SUM(sales[total_aed])
+Average Ticket AED = DIVIDE([Sales Value AED], [Total Sales])
+Off-plan Share = DIVIDE(CALCULATE([Total Sales], sales[sale_type] = "Off-plan"), [Total Sales])
+Weighted AED per SqFt = DIVIDE(SUMX(sales, sales[median_aed_per_sqft] * sales[sales]), [Total Sales])
